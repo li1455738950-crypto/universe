@@ -1,0 +1,132 @@
+@media (max-width: 760px) {
+  .page {
+    height: 100dvh;
+    min-height: 100dvh;
+  }
+
+  .hero-page h1 {
+    max-width: calc(100% - 36px);
+    font-size: clamp(38px, 12.5vw, 58px);
+    line-height: 0.96;
+  }
+
+  #ui-panel {
+    bottom: calc(14px + env(safe-area-inset-bottom));
+  }
+
+  #phrase-container {
+    bottom: calc(166px + env(safe-area-inset-bottom));
+  }
+
+  #phrase-text {
+    font-size: clamp(15px, 4.9vw, 21px);
+  }
+
+  .planet-rail {
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    max-width: calc(100% - 18px);
+    padding: 6px;
+  }
+
+  .planet-rail button {
+    min-height: 32px;
+    padding: 6px 10px;
+    font-size: 0.74rem;
+  }
+
+  .planet-orbit {
+    top: 31%;
+    width: min(104vw, 470px);
+    opacity: 0.72;
+  }
+
+  .planet-story,
+  .story-left,
+  .story-right,
+  .story-bottom,
+  .story-high,
+  .story-low {
+    bottom: calc(62px + env(safe-area-inset-bottom));
+    width: calc(100% - 40px);
+  }
+
+  #earth .story-bottom,
+  #saturn .story-bottom {
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    width: calc(100% - 40px);
+  }
+
+  h2 {
+    margin-bottom: 0.75rem;
+    font-size: clamp(42px, 14vw, 62px);
+    line-height: 0.9;
+  }
+
+  .eyebrow {
+    margin-bottom: 0.72rem;
+    font-size: 12px;
+  }
+
+  .planet-story p:not(.eyebrow) {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: clamp(15px, 4.3vw, 17px);
+    line-height: 1.38;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+  }
+
+  .planet-facts {
+    gap: 11px 14px;
+    margin-top: 15px;
+  }
+
+  .planet-facts li {
+    gap: 4px;
+    padding-top: 11px;
+  }
+
+  .planet-facts span {
+    font-size: 11px;
+  }
+
+  .planet-facts strong {
+    font-size: 12.5px;
+    line-height: 1.22;
+  }
+}
+
+@media (max-width: 390px), (max-height: 720px) {
+  .planet-orbit {
+    top: 28%;
+    width: min(96vw, 410px);
+    opacity: 0.66;
+  }
+
+  .planet-story,
+  .story-left,
+  .story-right,
+  .story-bottom,
+  .story-high,
+  .story-low {
+    bottom: calc(56px + env(safe-area-inset-bottom));
+  }
+
+  #earth .story-bottom,
+  #saturn .story-bottom {
+    bottom: calc(66px + env(safe-area-inset-bottom));
+  }
+
+  h2 {
+    font-size: clamp(38px, 13vw, 54px);
+  }
+
+  .planet-story p:not(.eyebrow) {
+    -webkit-line-clamp: 3;
+  }
+
+  .planet-facts {
+    gap: 9px 12px;
+    margin-top: 12px;
+  }
+}
