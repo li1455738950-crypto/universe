@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="An immersive universe website with a restored particle field and cinematic pages for the eight planets."
+    >
+    <title>Under the Celestial Dome - Planet Atlas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="css/planets.css">
+  </head>
+  <body class="is-hero">
+    <canvas id="starfield" aria-hidden="true"></canvas>
+
+    <nav class="planet-dots" aria-label="Section navigation">
+      <button class="planet-dot active" data-target="hero" aria-label="Go to title"></button>
+      <button class="planet-dot" data-target="particles" aria-label="Go to particle field"></button>
+      <button class="planet-dot" data-target="mercury" aria-label="Go to Mercury"></button>
+      <button class="planet-dot" data-target="venus" aria-label="Go to Venus"></button>
+      <button class="planet-dot" data-target="earth" aria-label="Go to Earth"></button>
+      <button class="planet-dot" data-target="mars" aria-label="Go to Mars"></button>
+      <button class="planet-dot" data-target="jupiter" aria-label="Go to Jupiter"></button>
+      <button class="planet-dot" data-target="saturn" aria-label="Go to Saturn"></button>
+      <button class="planet-dot" data-target="uranus" aria-label="Go to Uranus"></button>
+      <button class="planet-dot" data-target="neptune" aria-label="Go to Neptune"></button>
+    </nav>
+
+    <div class="planet-rail" aria-label="Quick section selection">
+      <button data-target="particles">Particle Field</button>
+      <button data-target="mercury">Mercury</button>
+      <button data-target="venus">Venus</button>
+      <button data-target="earth">Earth</button>
+      <button data-target="mars">Mars</button>
+      <button data-target="jupiter">Jupiter</button>
+      <button data-target="saturn">Saturn</button>
+      <button data-target="uranus">Uranus</button>
+      <button data-target="neptune">Neptune</button>
+    </div>
+
+    <main>
+      <section id="hero" class="page hero-page" aria-label="Under the Celestial Dome">
+        <img
+          class="hero-image"
+          src="assets/lonely-cosmos-hero.png"
+          alt="A lone figure facing a warm horizon beneath an immense blue celestial arc."
+        >
+        <div class="hero-shade" aria-hidden="true"></div>
+        <h1>Under the Celestial Dome</h1>
+      </section>
+
+      <section id="particles" class="page particle-page" aria-label="Interactive particle field">
+        <canvas id="canvas-particles"></canvas>
+        <video id="webcam" autoplay playsinline></video>
+
+        <div id="ui-panel" aria-label="Particle console">
+          <div class="panel-header">
+            <div class="panel-dot" aria-hidden="true"></div>
+            <span>Particle Console</span>
+          </div>
+          <div class="panel-row">
+            <span class="label">Input</span>
+            <span id="gesture-state" class="value">Mouse control</span>
+          </div>
+          <div class="panel-row">
+            <span class="label">Spread</span>
+            <div class="bar-track"><div id="openness-bar" class="bar-fill"></div></div>
+            <span id="openness-value" class="value">0%</span>
+          </div>
+          <div class="panel-divider"></div>
+          <button id="btn-camera" class="panel-btn">Start camera</button>
+          <button id="btn-fullscreen" class="panel-btn">Enter fullscreen</button>
+          <button id="btn-mouse-mode" class="panel-btn active">Mouse mode</button>
+        </div>
+
+        <div id="phrase-container">
+          <div id="phrase-text"></div>
+        </div>
+      </section>
+
+      <section id="mercury" class="page planet-page planet-page--right" style="--accent: #b7aaa0; --planet-size: min(76vw, 760px); --planet-x: 72%; --planet-y: 50%; --spin: 88s;">
+        <div class="planet-atmosphere" aria-hidden="true"></div>
+        <figure class="planet-orbit">
+          <img class="planet-image" src="assets/planets/mercury.png" alt="Realistic Mercury floating in black space.">
+        </figure>
+        <article class="planet-story story-left">
+          <p class="eyebrow">Inner Orbit I</p>
+          <h2>Mercury</h2>
+          <p>
+            Mercury keeps the Sun close and the night absolute. Its small iron body is
+            written over with craters, collapsed cliffs, and basins left exposed because
+            there is almost no air to soften time.
+          </p>
+          <ul class="planet-facts" aria-label="Mercury facts">
+            <li><span>Scars</span><strong>Caloris Basin and ancient impact fields</strong></li>
+            <li><span>Daylight</span><strong>Surface heat can reach about 430 C</strong></li>
+            <li><span>Nightfall</span><strong>Airless cold can fall near -180 C</strong></li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="venus" class="page planet-page planet-page--left warm-haze" style="--accent: #f2bd67; --planet-size: min(82vw, 820px); --planet-x: 28%; --planet-y: 48%; --spin: 118s;">
+        <div class="planet-atmosphere" aria-hidden="true"></div>
+        <figure class="planet-orbit">
+          <img class="planet-image" src="assets/planets/venus.png" alt="Realistic Venus with pale golden clouds in black space.">
+        </figure>
+        <article class="planet-story story-right">
+          <p class="eyebrow">Clouded Orbit II</p>
+          <h2>Venus</h2>
+          <p>
+            Venus is beautiful from a distance and merciless beneath the veil. Its golden
+            cloud cover reflects sunlight like a lantern, while below it the surface is
+            sealed under heat, pressure, and a slow chemical dusk.
+          </p>
+          <ul class="planet-facts" aria-label="Venus facts">
+            <li><span>Cloud deck</span><strong>Sulfuric acid haze in permanent layers</strong></li>
+            <li><span>Surface heat</span><strong>About 465 C across day and night</strong></li>
+            <li><span>Pressure</span><strong>Roughly 92 times Earth's sea level air</strong></li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="earth" class="page planet-page planet-page--center blue-glow" style="--accent: #64c7ff; --planet-size: min(88vw, 900px); --planet-x: 50%; --planet-y: 43%; --spin: 96s;">
+        <div class="planet-atmosphere" aria-hidden="true"></div>
+        <figure class="planet-orbit">
+          <img class="planet-image" src="assets/planets/earth.png" alt="Realistic Earth with oceans, clouds, and continents.">
+        </figure>
+        <article class="planet-story story-bottom">
+          <p class="eyebrow">Living World III</p>
+          <h2>Earth</h2>
+          <p>
+            Earth is not just blue; it is restless. Oceans pull heat around the globe,
+            clouds rewrite the surface each hour, and life has become part of the planet's
+            chemistry, weather, and memory.
+          </p>
+          <ul class="planet-facts" aria-label="Earth facts">
+            <li><span>Oceans</span><strong>Liquid water covers about 71% of the surface</strong></li>
+            <li><span>Shield</span><strong>A magnetic field turns away solar particles</strong></li>
+            <li><span>Living motion</span><strong>Air, stone, water, and life cycle together</strong></li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="mars" class="page planet-page planet-page--right rust-drift" style="--accent: #dc7143; --planet-size: min(78vw, 790px); --planet-x: 69%; --planet-y: 43%; --spin: 104s;">
+        <div class="planet-atmosphere" aria-hidden="true"></div>
+        <figure class="planet-orbit">
+          <img class="planet-image" src="assets/planets/mars.png" alt="Realistic Mars with rusty terrain and polar ice.">
+        </figure>
+        <article class="planet-story story-left story-low">
+          <p class="eyebrow">Red Desert IV</p>
+          <h2>Mars</h2>
+          <p>
+            Mars carries the architecture of lost water. Its red dust settles over enormous
+            volcanoes, fractured canyons, polar frost, and river valleys that point toward
+            a wetter, stranger past.
+          </p>
+          <ul class="planet-facts" aria-label="Mars facts">
+            <li><span>Olympus</span><strong>The tallest known volcano in the Solar System</strong></li>
+            <li><span>Marineris</span><strong>A canyon system thousands of kilometers long</strong></li>
+            <li><span>Frost</span><strong>Polar caps and buried ice under iron dust</strong></li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="jupiter" class="page planet-page planet-page--left giant-scale" style="--accent: #d1a071; --planet-size: min(112vw, 1120px); --planet-x: 27%; --planet-y: 45%; --spin: 150s;">
+        <div class="planet-atmosphere" aria-hidden="true"></div>
+        <figure class="planet-orbit">
+          <img class="planet-image" src="assets/planets/jupiter.png" alt="Realistic Jupiter with storm bands and the Great Red Spot.">
+        </figure>
+        <article class="planet-story story-right story-high">
+          <p class="eyebrow">Storm Giant V</p>
+          <h2>Jupiter</h2>
+          <p>
+            Jupiter is weather scaled beyond imagination. Bands race in opposite directions,
+            storms live for centuries, and its gravity gathers moons, dust, and danger into
+            a miniature system of its own.
+          </p>
+          <ul class="planet-facts" aria-label="Jupiter facts">
+            <li><span>Red storm</span><strong>The Great Red Spot is wider than Earth</strong></li>
+            <li><span>Magnetosphere</span><strong>A magnetic realm millions of kilometers wide</strong></li>
+            <li><span>Moons</span><strong>Io, Europa, Ganymede, and Callisto anchor the drama</strong></li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="saturn" class="page planet-page planet-page--center ringworld" style="--accent: #e5c17a; --planet-size: min(110vw, 1180px); --planet-x: 50%; --planet-y: 43%; --spin: 170s;">
+        <div class="planet-atmosphere" aria-hidden="true"></div>
+        <figure class="planet-orbit">
+          <img class="planet-image" src="assets/planets/saturn.png" alt="Realistic Saturn with a broad icy ring system.">
+        </figure>
+        <article class="planet-story story-bottom story-wide">
+          <p class="eyebrow">Ringed Giant VI</p>
+          <h2>Saturn</h2>
+          <p>
+            Saturn turns gravity into ornament. Its rings are not decoration but countless
+            icy fragments, thin as a cosmic blade, circling a pale world light enough in
+            bulk to feel almost impossible.
+          </p>
+          <ul class="planet-facts" aria-label="Saturn facts">
+            <li><span>Rings</span><strong>Ice, dust, and moonlet fragments in thin bands</strong></li>
+            <li><span>Density</span><strong>Less dense than water as a whole</strong></li>
+            <li><span>Titan</span><strong>A moon with thick air and methane seas</strong></li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="uranus" class="page planet-page planet-page--right cyan-drift" style="--accent: #7edbe9; --planet-size: min(84vw, 820px); --planet-x: 71%; --planet-y: 46%; --spin: 132s;">
+        <div class="planet-atmosphere" aria-hidden="true"></div>
+        <figure class="planet-orbit tilted">
+          <img class="planet-image" src="assets/planets/uranus.png" alt="Realistic Uranus with blue-green atmosphere and faint rings.">
+        </figure>
+        <article class="planet-story story-left story-high">
+          <p class="eyebrow">Tilted Ice VII</p>
+          <h2>Uranus</h2>
+          <p>
+            Uranus moves like a planet knocked into another logic. It rolls around the Sun
+            on its side, blue-green and quiet, giving its poles decades of light followed
+            by decades of dark.
+          </p>
+          <ul class="planet-facts" aria-label="Uranus facts">
+            <li><span>Axis</span><strong>About 98 degrees of sideways tilt</strong></li>
+            <li><span>Color</span><strong>Methane absorbs red light, leaving cyan blue</strong></li>
+            <li><span>Season</span><strong>Each pole waits decades for sunrise</strong></li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="neptune" class="page planet-page planet-page--left deep-current" style="--accent: #4e8fff; --planet-size: min(86vw, 850px); --planet-x: 31%; --planet-y: 46%; --spin: 126s;">
+        <div class="planet-atmosphere" aria-hidden="true"></div>
+        <figure class="planet-orbit">
+          <img class="planet-image" src="assets/planets/neptune.png" alt="Realistic Neptune with deep blue storms in black space.">
+        </figure>
+        <article class="planet-story story-right story-low">
+          <p class="eyebrow">Distant Wind VIII</p>
+          <h2>Neptune</h2>
+          <p>
+            Neptune is distance made visible. Sunlight reaches it thin and cold, yet its
+            atmosphere still drives brutal winds, dark storms, and bright methane clouds
+            through deep cobalt weather.
+          </p>
+          <ul class="planet-facts" aria-label="Neptune facts">
+            <li><span>Wind</span><strong>Speeds can exceed 2,000 km/h</strong></li>
+            <li><span>Storm marks</span><strong>Dark vortices appear and vanish over time</strong></li>
+            <li><span>Sunlight</span><strong>Receives only a faint fraction of Earth's light</strong></li>
+          </ul>
+        </article>
+      </section>
+    </main>
+
+    <div class="controls">
+      <button id="prev-section" aria-label="Previous section">Previous</button>
+      <button id="next-section" aria-label="Next section">Next</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="js/phrases-en.js"></script>
+    <script src="js/scene-particles-en.js"></script>
+    <script src="js/planets.js"></script>
+  </body>
+</html>
